@@ -23,6 +23,17 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Fix folder structure
+        working-directory: .github/app
+        run: |
+          mkdir -p /tmp/litecam_src/res/layout /tmp/litecam_src/java/com/litecam/app
+          cp "$(find . -name 'AndroidManifest.xml' | head -n 1)" /tmp/litecam_src/AndroidManifest.xml
+          cp "$(find . -name 'activity_main.xml' | head -n 1)" /tmp/litecam_src/res/layout/activity_main.xml
+          cp "$(find . -name 'MainActivity.kt' | head -n 1)" /tmp/litecam_src/java/com/litecam/app/MainActivity.kt
+          rm -rf app
+          mkdir -p app/src/main
+          cp -r /tmp/litecam_src/* app/src/main/
+
       - name: Build Debug APK
         working-directory: .github
         run: gradle assembleDebug
